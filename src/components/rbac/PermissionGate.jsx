@@ -2,10 +2,10 @@ import React from 'react'
 import { useContext } from 'react'
 import { AuthContext } from '../../contexts/AuthContext'
 
-const PermissionGate = ({allowedRoles, children}) => {
+const PermissionGate = ({permission, children}) => {
 const {user} = useContext(AuthContext);
 
-if (!user ||  !allowedRoles.includes(user.role) ) 
+if (!user || !user.permissions.includes(permission)) 
 {
 return null;
 }

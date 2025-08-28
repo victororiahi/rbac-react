@@ -1,6 +1,7 @@
 import React from 'react'
 import { createContext,useState, useEffect } from 'react'
 import { MOCK_USERS } from '../constants/mockUsers';
+import { ROLE_PERMISSIONS } from '../constants/rolePermissions';
 
 
 const AuthContext = createContext();
@@ -30,6 +31,9 @@ const AuthProvider = ({children}) => {
 
     if(foundUser)
     {
+        const permissions = ROLE_PERMISSIONS[foundUser.role] || [];
+        
+        foundUser.permissions = permissions;
         setUser(foundUser);
         localStorage.setItem('user', JSON.stringify(foundUser));
         return true;
